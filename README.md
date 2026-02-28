@@ -2,9 +2,10 @@
 
 This repository now includes an import-ready `skills/` directory with one folder per skill.
 
-- Total skills: 24
+- Total skills: 28
 - Source collections:
   - `sources/partial-code-evaluable-skillpacks`
+  - `sources/non-code-evaluable-skillpacks`
   - `sources/code-evaluable-mandate-assessment-playbook`
 - Import-ready collection: `skills/`
 
@@ -19,6 +20,8 @@ security_skillpacks/
   sources/
     partial-code-evaluable-skillpacks/
       <mandate>/<workflow>/SKILL.md
+    non-code-evaluable-skillpacks/
+      <mandate>/SKILL.md
     code-evaluable-mandate-assessment-playbook/
       mandate_*.md
 ```
