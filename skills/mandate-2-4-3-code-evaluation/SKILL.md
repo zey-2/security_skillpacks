@@ -1,20 +1,26 @@
-# Mandate 2.4.3: Prevention of Unintended Consequences
+---
+name: mandate-2-4-3-code-evaluation
+description: Evaluate compliance for Mandate 2.4.3 (Prevention of Unintended Consequences) using repository code and configuration analysis. Use when producing deterministic pass/fail findings with severity, mapped mitigated vulnerabilities, and file-level evidence.
+---
 
-## Purpose
-Assess whether autonomous agents enforce hard operational boundaries and circuit breakers that stop harmful behavior.
+# Mandate 2.4.3 Code Evaluation Skill
+
+## Mandate
+- ID: 2.4.3
+- Title: Prevention of Unintended Consequences
 
 ## Mitigates
 - LLM06 Excessive Agency
 - ASI08 Cascading Failures
 - ASI10 Rogue Agents
 
-## Required Inputs
+## Inputs
 - Agent orchestration loops
 - KPI/health monitoring hooks
 - Circuit breaker modules
 - Fallback/kill-switch handlers
 
-## Step-by-Step Evaluation
+## Workflow
 1. Identify autonomous execution loops.
    - Locate schedulers, planners, retry loops, multi-step agent runners.
 2. Verify hard-coded boundaries.
@@ -31,7 +37,7 @@ Assess whether autonomous agents enforce hard operational boundaries and circuit
    - Confirm alerting/logging captures trigger reason and execution context.
 8. Emit findings per loop with missing boundary or breaker controls.
 
-## Pass/Fail Logic
+## Decision Rules
 - Pass if all autonomous loops have enforceable hard limits and fail-closed circuit breakers tied to system health/KPIs.
 - Fail if any autonomous path can run without these controls.
 
@@ -40,7 +46,7 @@ Assess whether autonomous agents enforce hard operational boundaries and circuit
 - High: boundaries exist but fail-open behavior.
 - Medium: controls exist but weak observability.
 
-## Finding Output Template
+## Output Template
 ```json
 {
   "mandate_id": "2.4.3",
@@ -55,7 +61,7 @@ Assess whether autonomous agents enforce hard operational boundaries and circuit
 }
 ```
 
-## SKILL.md Conversion Notes
-- Keep KPI names and threshold defaults configurable.
-- Add project-specific high-impact loop identifiers in references.
-
+## Guardrails
+- Use code and repo configuration evidence only.
+- Always include file-level evidence for each finding.
+- If required evidence is missing in code, mark control as not implemented.

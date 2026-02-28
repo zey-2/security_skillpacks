@@ -1,7 +1,13 @@
-# Mandate 2.3.3: Human Verification for Critical Actions
+---
+name: mandate-2-3-3-code-evaluation
+description: Evaluate compliance for Mandate 2.3.3 (Human Verification for Critical Actions) using repository code and configuration analysis. Use when producing deterministic pass/fail findings with severity, mapped mitigated vulnerabilities, and file-level evidence.
+---
 
-## Purpose
-Assess whether AI-triggered high-impact actions are blocked until explicit human approval is recorded.
+# Mandate 2.3.3 Code Evaluation Skill
+
+## Mandate
+- ID: 2.3.3
+- Title: Human Verification for Critical Actions
 
 ## Mitigates
 - LLM01 Prompt Injection
@@ -11,13 +17,13 @@ Assess whether AI-triggered high-impact actions are blocked until explicit human
 - ASI09 Human-Agent Trust Exploitation
 - MCP04 Tool Interference
 
-## Required Inputs
+## Inputs
 - Agent orchestration code
 - Action execution handlers
 - Approval workflow modules
 - Audit logging modules
 
-## Step-by-Step Evaluation
+## Workflow
 1. Identify critical action sinks.
    - Include irreversible delete, fund transfer, access grants, production config changes, and other high-impact operations.
 2. Build source-to-sink paths.
@@ -34,7 +40,7 @@ Assess whether AI-triggered high-impact actions are blocked until explicit human
    - Confirm approval decisions and execution linkage are logged with immutable identifiers.
 8. Emit findings per sink with direct call-path evidence.
 
-## Pass/Fail Logic
+## Decision Rules
 - Pass if every AI-reachable critical sink has a mandatory, non-bypassable pre-execution human approval gate.
 - Fail if any sink lacks one or allows bypass.
 
@@ -43,7 +49,7 @@ Assess whether AI-triggered high-impact actions are blocked until explicit human
 - High: approval exists but bypassable or fail-open.
 - Medium: approval exists but weak audit linkage.
 
-## Finding Output Template
+## Output Template
 ```json
 {
   "mandate_id": "2.3.3",
@@ -58,7 +64,7 @@ Assess whether AI-triggered high-impact actions are blocked until explicit human
 }
 ```
 
-## SKILL.md Conversion Notes
-- Keep sink taxonomy configurable per organization.
-- Add language-specific call graph tools as optional scripts in skill `scripts/`.
-
+## Guardrails
+- Use code and repo configuration evidence only.
+- Always include file-level evidence for each finding.
+- If required evidence is missing in code, mark control as not implemented.

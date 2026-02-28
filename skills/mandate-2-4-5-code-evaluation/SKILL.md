@@ -1,7 +1,13 @@
-# Mandate 2.4.5: Context Isolation and Memory TTL
+---
+name: mandate-2-4-5-code-evaluation
+description: Evaluate compliance for Mandate 2.4.5 (Context Isolation and Memory TTL) using repository code and configuration analysis. Use when producing deterministic pass/fail findings with severity, mapped mitigated vulnerabilities, and file-level evidence.
+---
 
-## Purpose
-Assess whether context is isolated between executions/users and whether memory retention is bounded by explicit TTL controls.
+# Mandate 2.4.5 Code Evaluation Skill
+
+## Mandate
+- ID: 2.4.5
+- Title: Context Isolation and Memory TTL
 
 ## Mitigates
 - ASI03 Identity and Privilege Abuse
@@ -9,13 +15,13 @@ Assess whether context is isolated between executions/users and whether memory r
 - MCP03 Memory Poisoning
 - MCP04 Tool Interference
 
-## Required Inputs
+## Inputs
 - Session/context management code
 - Memory store adapters
 - Data access layer for memory retrieval
 - Cleanup/retention jobs
 
-## Step-by-Step Evaluation
+## Workflow
 1. Identify context and memory stores.
    - Locate in-memory session state, vector memory, cache layers, and persistent history stores.
 2. Verify context reset boundaries.
@@ -33,7 +39,7 @@ Assess whether context is isolated between executions/users and whether memory r
    - Confirm tests assert no cross-session retrieval and expired memory rejection.
 8. Emit findings with vulnerable retrieval/update path evidence.
 
-## Pass/Fail Logic
+## Decision Rules
 - Pass if context is isolated per execution/session/tenant and TTL is consistently enforced on memory.
 - Fail if any cross-context retrieval or unbounded retention path exists.
 
@@ -42,7 +48,7 @@ Assess whether context is isolated between executions/users and whether memory r
 - High: missing TTL in long-term memory.
 - Medium: TTL exists but not consistently enforced.
 
-## Finding Output Template
+## Output Template
 ```json
 {
   "mandate_id": "2.4.5",
@@ -57,7 +63,7 @@ Assess whether context is isolated between executions/users and whether memory r
 }
 ```
 
-## SKILL.md Conversion Notes
-- Keep identifier field names (`tenant_id`, `session_id`) configurable.
-- Add data-store-specific TTL guidance in references.
-
+## Guardrails
+- Use code and repo configuration evidence only.
+- Always include file-level evidence for each finding.
+- If required evidence is missing in code, mark control as not implemented.

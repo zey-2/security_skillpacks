@@ -1,7 +1,13 @@
-# Mandate 2.3.5: Secure Input and Goal Management
+---
+name: mandate-2-3-5-code-evaluation
+description: Evaluate compliance for Mandate 2.3.5 (Secure Input and Goal Management) using repository code and configuration analysis. Use when producing deterministic pass/fail findings with severity, mapped mitigated vulnerabilities, and file-level evidence.
+---
 
-## Purpose
-Assess whether agent inputs are filtered against prompt attacks and whether system-level goal changes require human control.
+# Mandate 2.3.5 Code Evaluation Skill
+
+## Mandate
+- ID: 2.3.5
+- Title: Secure Input and Goal Management
 
 ## Mitigates
 - ML01 Input Manipulation Attack
@@ -9,13 +15,13 @@ Assess whether agent inputs are filtered against prompt attacks and whether syst
 - ASI01 Agent Goal Hijack
 - MCP02 Prompt Injection
 
-## Required Inputs
+## Inputs
 - Input handling code
 - Prompt construction code
 - Goal/state management code
 - Policy and moderation modules
 
-## Step-by-Step Evaluation
+## Workflow
 1. Enumerate input ingress points.
    - User chat, uploaded files, tool outputs, memory retrieval, web/API connectors.
 2. Map ingress to model prompts and goal update functions.
@@ -34,7 +40,7 @@ Assess whether agent inputs are filtered against prompt attacks and whether syst
    - Ensure blocked/allowed decisions and policy rationale are logged for review.
 8. Emit findings with ingress point, vulnerable path, and missing control.
 
-## Pass/Fail Logic
+## Decision Rules
 - Pass if all untrusted ingress points have layered filtering and system-goal mutations are human-gated.
 - Fail if any ingress reaches prompts/goal changes without required controls.
 
@@ -43,7 +49,7 @@ Assess whether agent inputs are filtered against prompt attacks and whether syst
 - High: filtering exists but only one layer or easy bypass.
 - Medium: controls present but poor observability.
 
-## Finding Output Template
+## Output Template
 ```json
 {
   "mandate_id": "2.3.5",
@@ -58,7 +64,7 @@ Assess whether agent inputs are filtered against prompt attacks and whether syst
 }
 ```
 
-## SKILL.md Conversion Notes
-- Keep filter taxonomy and goal types configurable.
-- Add project-specific malicious-pattern dictionaries under `references/`.
-
+## Guardrails
+- Use code and repo configuration evidence only.
+- Always include file-level evidence for each finding.
+- If required evidence is missing in code, mark control as not implemented.

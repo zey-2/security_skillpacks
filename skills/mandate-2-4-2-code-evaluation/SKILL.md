@@ -1,7 +1,13 @@
-# Mandate 2.4.2: Secure Output Handling
+---
+name: mandate-2-4-2-code-evaluation
+description: Evaluate compliance for Mandate 2.4.2 (Secure Output Handling) using repository code and configuration analysis. Use when producing deterministic pass/fail findings with severity, mapped mitigated vulnerabilities, and file-level evidence.
+---
 
-## Purpose
-Assess whether model outputs are treated as untrusted input before reaching downstream execution or rendering sinks.
+# Mandate 2.4.2 Code Evaluation Skill
+
+## Mandate
+- ID: 2.4.2
+- Title: Secure Output Handling
 
 ## Mitigates
 - ML09 Output Integrity Attack
@@ -9,13 +15,13 @@ Assess whether model outputs are treated as untrusted input before reaching down
 - ASI05 Unexpected Code Execution (RCE)
 - MCP01 Tool Poisoning and Rug Pull Attack
 
-## Required Inputs
+## Inputs
 - Agent/model output handling code
 - Downstream adapters (DB, shell, HTTP, template, file)
 - Validation/sanitization libraries
 - Security tests
 
-## Step-by-Step Evaluation
+## Workflow
 1. Identify untrusted output sources.
    - Model completions, tool-generated text, RAG responses, chain-of-thought-derived instructions.
 2. Identify sensitive sinks.
@@ -35,7 +41,7 @@ Assess whether model outputs are treated as untrusted input before reaching down
    - Confirm tests include malicious payloads and assert blocked/sanitized behavior.
 8. Emit findings with source, sink, missing control, and exploit path.
 
-## Pass/Fail Logic
+## Decision Rules
 - Pass if all untrusted outputs are validated/sanitized/encoded before every sensitive sink.
 - Fail if any sink receives untrusted output without required controls.
 
@@ -44,7 +50,7 @@ Assess whether model outputs are treated as untrusted input before reaching down
 - High: unsafe UI rendering or template injection path.
 - Medium: sanitization exists but inconsistent coverage.
 
-## Finding Output Template
+## Output Template
 ```json
 {
   "mandate_id": "2.4.2",
@@ -59,7 +65,7 @@ Assess whether model outputs are treated as untrusted input before reaching down
 }
 ```
 
-## SKILL.md Conversion Notes
-- Include language-specific sink dictionaries in references.
-- Add optional taint-analysis scripts for repeatable detection.
-
+## Guardrails
+- Use code and repo configuration evidence only.
+- Always include file-level evidence for each finding.
+- If required evidence is missing in code, mark control as not implemented.

@@ -1,18 +1,24 @@
-# Mandate 2.3.6: UI Transparency and Manifest Validation
+---
+name: mandate-2-3-6-code-evaluation
+description: Evaluate compliance for Mandate 2.3.6 (UI Transparency and Manifest Validation) using repository code and configuration analysis. Use when producing deterministic pass/fail findings with severity, mapped mitigated vulnerabilities, and file-level evidence.
+---
 
-## Purpose
-Assess whether users are shown full tool manifests before activation and whether automated manifest scanning is integrated.
+# Mandate 2.3.6 Code Evaluation Skill
+
+## Mandate
+- ID: 2.3.6
+- Title: UI Transparency and Manifest Validation
 
 ## Mitigates
 - MCP01 Tool Poisoning and Rug Pull Attack
 
-## Required Inputs
+## Inputs
 - Frontend UI code
 - Tool activation workflows
 - Manifest rendering components
 - CI/CD workflows
 
-## Step-by-Step Evaluation
+## Workflow
 1. Identify tool activation flows.
    - Find UI routes/components where tools are enabled, connected, or approved.
 2. Verify full manifest display.
@@ -27,7 +33,7 @@ Assess whether users are shown full tool manifests before activation and whether
    - Confirm builds/activations fail on malicious keywords, hidden instructions, or policy violations.
 7. Emit findings with affected UI path and manifest field gaps.
 
-## Pass/Fail Logic
+## Decision Rules
 - Pass if full manifest is always shown pre-activation and scanner checks are enforced.
 - Fail if activation can occur without complete transparency and scan enforcement.
 
@@ -35,7 +41,7 @@ Assess whether users are shown full tool manifests before activation and whether
 - High: activation allowed with hidden or truncated critical manifest details.
 - Medium: full display exists but automated scanning is absent/non-blocking.
 
-## Finding Output Template
+## Output Template
 ```json
 {
   "mandate_id": "2.3.6",
@@ -50,7 +56,7 @@ Assess whether users are shown full tool manifests before activation and whether
 }
 ```
 
-## SKILL.md Conversion Notes
-- Keep the required manifest field list configurable.
-- Add org-specific malicious keyword rules into skill references.
-
+## Guardrails
+- Use code and repo configuration evidence only.
+- Always include file-level evidence for each finding.
+- If required evidence is missing in code, mark control as not implemented.

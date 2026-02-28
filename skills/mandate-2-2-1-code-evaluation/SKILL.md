@@ -1,7 +1,13 @@
-# Mandate 2.2.1: AI Supply Chain Security
+---
+name: mandate-2-2-1-code-evaluation
+description: Evaluate compliance for Mandate 2.2.1 (AI Supply Chain Security) using repository code and configuration analysis. Use when producing deterministic pass/fail findings with severity, mapped mitigated vulnerabilities, and file-level evidence.
+---
 
-## Purpose
-Assess whether the codebase enforces secure third-party dependency management, inventory, and vulnerability scanning.
+# Mandate 2.2.1 Code Evaluation Skill
+
+## Mandate
+- ID: 2.2.1
+- Title: AI Supply Chain Security
 
 ## Mitigates
 - ML06 AI Supply Chain Attacks
@@ -9,13 +15,13 @@ Assess whether the codebase enforces secure third-party dependency management, i
 - ASI04 Agentic Supply Chain Vulnerabilities
 - MCP06 Server Discovery and Verification
 
-## Required Inputs
+## Inputs
 - Repository root
 - Build manifests and lockfiles
 - CI/CD workflow files
 - Dependency/security policy files
 
-## Step-by-Step Evaluation
+## Workflow
 1. Discover all dependency ecosystems in the repo.
    - Locate `package*.json`, `pnpm-lock.yaml`, `requirements*.txt`, `poetry.lock`, `Pipfile.lock`, `go.mod`, `go.sum`, `Cargo.toml`, `Cargo.lock`, `pom.xml`, `build.gradle*`, `Gemfile.lock`, `.csproj`, `packages.lock.json`.
 2. Build a normalized dependency inventory.
@@ -32,7 +38,7 @@ Assess whether the codebase enforces secure third-party dependency management, i
    - Confirm MCP servers/plugins/tools appear in inventory and scanning scope.
 8. Emit findings with file/line evidence and concrete remediation.
 
-## Pass/Fail Logic
+## Decision Rules
 - Pass if all production dependencies are pinned/locked, SBOM/AIBOM is generated, vulnerability scans run automatically, and policy gates enforce failure thresholds.
 - Fail if any required control is missing or weak.
 
@@ -41,7 +47,7 @@ Assess whether the codebase enforces secure third-party dependency management, i
 - High: scanning exists but not enforced, or multiple unpinned production dependencies.
 - Medium: partial ecosystem coverage.
 
-## Finding Output Template
+## Output Template
 ```json
 {
   "mandate_id": "2.2.1",
@@ -56,7 +62,7 @@ Assess whether the codebase enforces secure third-party dependency management, i
 }
 ```
 
-## SKILL.md Conversion Notes
-- Use this file body directly as workflow content in `SKILL.md`.
-- Put trigger wording in SKILL frontmatter `description`.
-
+## Guardrails
+- Use code and repo configuration evidence only.
+- Always include file-level evidence for each finding.
+- If required evidence is missing in code, mark control as not implemented.

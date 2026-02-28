@@ -1,20 +1,26 @@
-# Mandate 2.2.6: MCP Registry and Tool Integrity Pinning
+---
+name: mandate-2-2-6-code-evaluation
+description: Evaluate compliance for Mandate 2.2.6 (MCP Registry and Tool Integrity Pinning) using repository code and configuration analysis. Use when producing deterministic pass/fail findings with severity, mapped mitigated vulnerabilities, and file-level evidence.
+---
 
-## Purpose
-Assess whether MCP tools are sourced through trusted registries and protected by strict version and manifest integrity pinning.
+# Mandate 2.2.6 Code Evaluation Skill
+
+## Mandate
+- ID: 2.2.6
+- Title: MCP Registry and Tool Integrity Pinning
 
 ## Mitigates
 - ASI02 Tool Misuse and Exploitation
 - ASI04 Agentic Supply Chain Vulnerabilities
 - MCP01 Tool Poisoning and Rug Pull Attack
 
-## Required Inputs
+## Inputs
 - MCP config files
 - Tool manifests
 - Tool-loading code
 - CI/CD workflows
 
-## Step-by-Step Evaluation
+## Workflow
 1. Detect MCP usage.
    - Locate MCP client/server configs and tool registration code paths.
 2. Build a tool source inventory.
@@ -31,7 +37,7 @@ Assess whether MCP tools are sourced through trusted registries and protected by
    - Confirm CI detects manifest content drift and fails unless approved pin updates are included.
 8. Emit findings per tool with exact evidence paths.
 
-## Pass/Fail Logic
+## Decision Rules
 - Pass if every external MCP tool is trusted-source constrained, version-pinned, and integrity-verified before activation.
 - Fail if any tool bypasses one of these controls.
 
@@ -40,7 +46,7 @@ Assess whether MCP tools are sourced through trusted registries and protected by
 - High: source and version controls exist but no manifest integrity verification.
 - Medium: controls exist but no CI drift protection.
 
-## Finding Output Template
+## Output Template
 ```json
 {
   "mandate_id": "2.2.6",
@@ -55,7 +61,7 @@ Assess whether MCP tools are sourced through trusted registries and protected by
 }
 ```
 
-## SKILL.md Conversion Notes
-- Keep this flow deterministic and tool-oriented.
-- Move organization-specific trusted registries into a `references/` file when building the skill.
-
+## Guardrails
+- Use code and repo configuration evidence only.
+- Always include file-level evidence for each finding.
+- If required evidence is missing in code, mark control as not implemented.
