@@ -1,3 +1,6 @@
+
+</think>
+
 # Import-Ready Skills
 
 This repository now includes an import-ready `skills/` directory with one folder per skill.
@@ -34,7 +37,7 @@ Run from this repository root:
 scripts/import_skills.sh --all
 ```
 
-Optional: set `CODEX_HOME` first if your Codex home is not `~/.codex`.
+Optionally, set the `CODEX_HOME` environment variable before running the script if your Codex installation is not located at `~/.codex`.
 
 List available skills:
 
